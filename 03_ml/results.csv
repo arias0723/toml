@@ -1,22 +1,33 @@
 module,model,split,RMSE,MAE,R2,train_time_s,notes
-0,Baseline: train mean,val,1.05714,0.63917,-0.08345,,
-0,Baseline: hour-of-day mean,val,1.00539,0.6099,0.02005,,
-0,Linear regression (all features),val,0.84575,0.49901,0.30654,0.00076,
-0,Baseline: train mean,val,1.05714,0.63917,-0.08345,,
-0,Baseline: hour-of-day mean,val,1.00539,0.6099,0.02005,,
-0,Linear regression (all features),val,0.84575,0.49901,0.30654,0.00086,
-0,Baseline: train mean,val,1.05714,0.63917,-0.08345,,
-0,Baseline: hour-of-day mean,val,1.00539,0.6099,0.02005,,
-0,Linear regression (all features),val,0.84575,0.49901,0.30654,0.0008,
-0,Baseline: train mean,val,1.05714,0.63917,-0.08345,,
-0,Baseline: hour-of-day mean,val,1.00539,0.6099,0.02005,,
-0,Linear regression (all features),val,0.84575,0.49901,0.30654,0.00073,
-0,Baseline: train mean,val,1.05714,0.63917,-0.08345,,
-0,Baseline: hour-of-day mean,val,1.00539,0.6099,0.02005,,
-0,Linear regression (all features),val,0.84575,0.49901,0.30654,0.00085,
 A,A: OLS (all),val,0.84575,0.49901,0.30654,,
 A,A: forward (k = 8),val,0.8546,0.5003,0.29195,,
 A,A: LASSO,val,0.93284,0.54356,0.15637,,
 A,A: ridge,val,0.85305,0.49817,0.29451,,
 A,A: OLS without NOx,val,0.84569,0.49873,0.30663,,
 A,A: OLS without NOx + 2nd hour harmonic,val,0.78274,0.45981,0.40601,0.00076,15 features + sin/cos(4πh/24)
+B,"B: KRR / GP mean (RBF, ML hyperparameters)",val,0.70651,0.4248,0.51607,5.27088,"ℓ=4.38, σn²=0.059, n=2000"
+B,B: GP with ARD,val,0.73188,0.43865,0.4807,138.74477,"16 length scales, n=2000"
+B,B: SVR,val,0.6948,0.41557,0.53199,0.06199,"ε=0.3, C=10, 516 SVs"
+C,C: one deep tree,val,0.83834,0.51663,0.31863,0.02505,
+C,C: bagging (300 deep trees),val,0.75286,0.44213,0.4505,4.40326,
+C,C: random forest,val,0.75231,0.44312,0.45131,0.83379,"300 trees, max_features=14"
+C,C: gradient boosting (early stopped),val,0.70986,0.4244,0.51147,0.90887,"ν=0.1, depth=3, 165 trees"
+D,"D: FFNN 1 hidden layer (32), early stopped",val,0.78907,0.47276,0.39615,0.56812,"epochs chosen [66, 84, 76]; R² sd over 3 seeds = 0.029"
+D,"D: FFNN 2 hidden layers (32, 32), early stopped",val,0.74105,0.4472,0.46753,0.51198,"epochs chosen [61, 47, 48]; R² sd over 3 seeds = 0.016"
+D,"D: FFNN 2×32, weight decay 1e-2, early stopped",val,0.75435,0.44563,0.44812,0.53866,"epochs chosen [47, 61, 48]; R² sd over 3 seeds = 0.026"
+D,"D: FFNN 2×32, dropout 0.2, early stopped",val,0.79836,0.47152,0.38187,1.3595,"epochs chosen [128, 79, 154]; R² sd over 3 seeds = 0.028"
+D,D: linear network (no hidden layer),val,0.84685,0.49757,0.30472,1.56258,"300 epochs, Adam; R² sd over 3 seeds = 0.004"
+D,"D: FFNN, flat window, 12 h window",val,0.69811,0.41544,0.54332,0.17561,"windowed rows only (596); epochs [15, 24, 5]; R² sd = 0.012"
+D,"D: LSTM (sequence), 12 h window",val,0.64525,0.38742,0.60865,2.08864,"windowed rows only (596); epochs [29, 30, 18]; R² sd = 0.053"
+0,Baseline: train mean,val,1.05714,0.63917,-0.08345,,
+0,Baseline: hour-of-day mean,val,1.00539,0.6099,0.02005,,
+0,Linear regression (all features),val,0.84575,0.49901,0.30654,0.00112,
+E,Baseline: training mean,test,1.23658,0.75155,-0.08289,0.0,—
+E,Baseline: hour-of-day mean,test,1.17433,0.71719,0.02339,0.0,24 means
+E,A: OLS w/o NOx + 12-h harmonic,test,0.80128,0.48328,0.54531,0.00211,"17 inputs, closed form"
+E,B: SVR (RBF),test,0.71871,0.42273,0.6342,0.17489,"ε=0.3, C=10, ℓ=4.38, n=2000, 516 SVs"
+E,C: gradient boosting,test,0.78006,0.45333,0.56908,1.53659,"ν=0.1, depth 3, 165 trees"
+E,D: FFNN 2×32,test,0.75721,0.4496,0.59395,0.76982,"ReLU, Adam, epochs [69, 48, 33]; mean of 3 seeds"
+E,D: LSTM (12-h window),test (windowed hours),0.67945,0.41003,0.70893,2.85456,"32 units, epochs [29, 30, 18]; mean of 3 seeds"
+E2,"E2: minimal proxy, 3 features (UFP + PM10 + hour)",test,0.86254,0.54406,0.47314,,"GB ν=0.1, depth 3, 165 trees"
+E2,"E2: minimal proxy, 4 features (UFP + PM2.5 + T + hour)",test,0.82839,0.48348,0.51403,,"GB ν=0.1, depth 3, 165 trees"

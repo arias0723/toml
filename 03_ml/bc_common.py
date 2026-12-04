@@ -130,7 +130,7 @@ def save_results(module):
     """Replace this module's rows in results.csv with the current RESULTS."""
     new = pd.DataFrame([r for r in RESULTS if r["module"] == module])
     if RESULTS_PATH.exists():
-        old = pd.read_csv(RESULTS_PATH)
+        old = pd.read_csv(RESULTS_PATH, dtype={"module": str})   # keep "0" as text, not the number 0
         old = old[old["module"] != module]
         new = pd.concat([old, new], ignore_index=True)
     new.round(5).to_csv(RESULTS_PATH, index=False)
